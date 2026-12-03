@@ -1,0 +1,182 @@
+/* OVERLAY --------------------------------------------------------------------------------------------------------------------------------------- */
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+        opacity var(--duration-base) var(--ease),
+        transform var(--duration-base) var(--ease);
+    -webkit-user-select: none;        
+        user-select: none;
+}
+
+.splashExiting {
+    opacity: 0;
+    transform: translateY(calc(var(--space-2) * -1)) scale(0.985);
+    pointer-events: none;
+}
+
+/* HORIZONTAL LOCKUP ----------------------------------------------------------------------------------------------------------------------------- */
+.lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+/* EMBLEM ---------------------------------------------------------------------------------------------------------------------------------------- */
+.markWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transform: translateX(calc(var(--space-8) + var(--space-4)));
+    animation: markSlideLeft 460ms var(--ease) 640ms forwards;
+}
+
+.mark {
+    width: calc(var(--space-8) + var(--space-2));
+    height: calc(var(--space-8) + var(--space-2));
+    overflow: visible;
+}
+
+.facetLeftPath,
+.facetRightPath,
+.facetTrailPath {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    fill-opacity: 0;
+}
+
+.facetLeftPath {
+    fill: var(--accent-hover);
+    stroke: var(--accent-hover);
+    animation:
+        strokeDraw 460ms var(--ease) 40ms forwards,
+        fillIgnite 280ms var(--ease) 380ms forwards;
+}
+
+.facetRightPath {
+    fill: var(--accent-active);
+    stroke: var(--accent-active);
+    animation:
+        strokeDraw 460ms var(--ease) 100ms forwards,
+        fillIgnite 280ms var(--ease) 420ms forwards;
+}
+
+.facetTrailPath {
+    fill: var(--accent);
+    stroke: var(--accent);
+    animation:
+        strokeDraw 360ms var(--ease) 180ms forwards,
+        fillIgnite 260ms var(--ease) 460ms forwards;
+}
+
+/* DIVIDER & WORDMARK ---------------------------------------------------------------------------------------------------------------------------- */
+.divider {
+    width: var(--border-width);
+    height: var(--space-6);
+    flex-shrink: 0;
+    background: var(--border-strong);
+    transform-origin: center;
+    transform: scaleY(0);
+    opacity: 0;
+    animation: dividerGrow 360ms var(--ease) 700ms forwards;
+}
+
+.wordmarkMask {
+    width: max-content;
+    padding-right: var(--space-1);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.title {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+    color: var(--text);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(calc(var(--space-5) * -1));
+    animation: wordmarkReveal 420ms var(--ease) 760ms forwards;
+}
+
+/* KEYFRAMES ------------------------------------------------------------------------------------------------------------------------------------- */
+@keyframes strokeDraw {
+    from {
+        stroke-dashoffset: 100;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fillIgnite {
+    from {
+        fill-opacity: 0;
+    }
+    to {
+        fill-opacity: 1;
+    }
+}
+
+@keyframes markSlideLeft {
+    from {
+        transform: translateX(calc(var(--space-8) + var(--space-4)));
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes dividerGrow {
+    from {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes wordmarkReveal {
+    from {
+        opacity: 0;
+        transform: translateX(calc(var(--space-5) * -1));
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* REDUCED MOTION -------------------------------------------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .markWrapper,
+    .divider,
+    .title {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    .facetLeftPath,
+    .facetRightPath,
+    .facetTrailPath {
+        stroke-dashoffset: 0;
+        fill-opacity: 1;
+        animation: none;
+    }
+}
