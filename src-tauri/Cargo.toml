@@ -1,0 +1,21 @@
+[package]
+name = "strelt"
+version = "0.0.1"
+description = "Offline-first developer toolbox"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[lib]
+name = "strelt_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

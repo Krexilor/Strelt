@@ -1,0 +1,40 @@
+:root,
+[data-theme = "nocturne"] {
+    color-scheme: dark;
+
+    /* Surfaces (low to high elevation) */
+    --bg: #121110;
+    --surface: #1a1918;
+    --surface-raised: #232220;
+    --surface-hover: #2d2b28;
+
+    /* Borders */
+    --border: #2e2c2a;
+    --border-strong: #46433e;
+
+    /* Text */
+    --text: #ece8e1;
+    --text-muted: #a8a399;
+    --text-subtle: #7d786f;
+
+    /* Accent (gold) */
+    --accent: #d9a82e;
+    --accent-hover: #e8bc45;
+    --accent-active: #bd9020;
+    --accent-subtle: #2b2412;
+    --accent-text: #17130a;
+
+    /* Semantic */
+    --success: #7fb069;
+    --success-subtle: #1d2a1a;
+    --warning: #e08a3c;
+    --warning-subtle: #2e2013;
+    --danger: #e5655a;
+    --danger-subtle: #2e1816;
+    --info: #6aa4d9;
+    --info-subtle: #142230;
+
+    /* Interaction */
+    --focus-ring: var(--accent);
+    --selection-bg: #4a3c14;
+}
