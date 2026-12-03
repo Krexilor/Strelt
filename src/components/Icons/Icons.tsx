@@ -32,3 +32,45 @@ export function StreltMark({ className }: IconProps) {
         </svg>
     )
 }
+
+// NAVIGATION --------------------------------------------------------------------------------------------------------------------------------------|
+
+// (1) Sidebar Collapse Icon
+export function SidebarCollapseIcon({ className }: IconProps) {
+    return (
+        <svg
+            className = {className}
+            viewBox = "0 0 16 16"
+            fill = "none"
+            stroke = "currentColor"
+            strokeWidth = "1.4"
+            strokeLinecap = "round"
+            strokeLinejoin = "round"
+            aria-hidden = "true"
+        >
+            <rect x = "2" y = "2.5" width = "12" height = "11" rx = "2" />
+            <line x1 = "6" y1 = "2.5" x2 = "6" y2 = "13.5" />
+            <polyline points = "10.5,6.25 8.5,8 10.5,9.75" />
+        </svg>
+    )
+}
+
+// (2) Sidebar Expand Icon
+export function SidebarExpandIcon({ className }: IconProps) {
+    return (
+        <svg
+            className = {className}
+            viewBox = "0 0 16 16"
+            fill = "none"
+            stroke = "currentColor"
+            strokeWidth = "1.4"
+            strokeLinecap = "round"
+            strokeLinejoin = "round"
+            aria-hidden = "true"
+        >
+            <rect x = "2" y = "2.5" width = "12" height = "11" rx = "2" />
+            <line x1 = "6" y1 = "2.5" x2 = "6" y2 = "13.5" />
+            <polyline points = "9,6.25 11,8 9,9.75" />
+        </svg>
+    )
+}

@@ -1,35 +1,35 @@
 /* SIDEBAR --------------------------------------------------------------------------------------------------------------------------------------- */
 .sidebar {
-    width: calc(var(--space-8) * 5);
     flex-shrink: 0;
     min-height: 0;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
+    transition: width var(--duration-base) var(--ease);
+}
+
+.sidebarResizing {
+    transition: none;
 }
 
 .header {
+    min-width: 180px;
     height: calc(var(--space-8) + var(--space-1));
     flex-shrink: 0;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-2);
     padding: 0 var(--space-2);
     -webkit-user-select: none;
     user-select: none;
 }
 
-.logoSlot {
-    width: calc(var(--space-6) + var(--space-1));
-    height: calc(var(--space-6) + var(--space-1));
-    flex-shrink: 0;
-    display: inline-flex;
+.brand {
+    min-width: 0;
+    display: flex;
     align-items: center;
-    justify-content: center;
-}
-
-.logo {
-    width: var(--space-5);
-    height: var(--space-5);
+    gap: var(--space-2);
 }
 
 .brandName {
@@ -41,6 +41,17 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    opacity: 1;
+    transform: translateX(0);
+    transition:
+        opacity var(--duration-fast) var(--ease),
+        transform var(--duration-fast) var(--ease);
+}
+
+.sidebarCollapsed .brandName {
+    opacity: 0;
+    transform: translateX(calc(var(--space-1) * -1));
+    pointer-events: none;
 }
 
 .body {
@@ -51,10 +62,160 @@
     padding: var(--space-2);
 }
 
+/* LOGO / RAIL TOGGLE ---------------------------------------------------------------------------------------------------------------------------- */
+.logoSlot {
+    position: relative;
+    width: calc(var(--space-6) + var(--space-1));
+    height: calc(var(--space-6) + var(--space-1));
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    cursor: default;
+    transition:
+        background var(--duration-fast) var(--ease),
+        color var(--duration-fast) var(--ease);
+}
+
+.railToggle {
+    cursor: pointer;
+}
+
+.railToggle:hover,
+.railToggle:focus-visible {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.logo,
+.railExpandIcon {
+    position: absolute;
+    transition:
+        opacity var(--duration-fast) var(--ease),
+        transform var(--duration-fast) var(--ease);
+}
+
+.logo {
+    width: var(--space-5);
+    height: var(--space-5);
+    opacity: 1;
+    transform: scale(1);
+}
+
+.railExpandIcon {
+    width: calc(var(--space-4) + var(--space-1));
+    height: calc(var(--space-4) + var(--space-1));
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+.railToggle:hover .logo,
+.railToggle:focus-visible .logo {
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+.railToggle:hover .railExpandIcon,
+.railToggle:focus-visible .railExpandIcon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ICON BUTTONS ---------------------------------------------------------------------------------------------------------------------------------- */
+.iconButton {
+    width: var(--space-6);
+    height: var(--space-6);
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    opacity: 1;
+    transform: scale(1);
+    transition:
+        color var(--duration-fast) var(--ease),
+        background var(--duration-fast) var(--ease),
+        opacity var(--duration-fast) var(--ease),
+        transform var(--duration-fast) var(--ease);
+}
+
+.iconButton:hover {
+    color: var(--text);
+    background: var(--surface-hover);
+}
+
+.sidebarCollapsed .iconButton {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+.icon {
+    width: calc(var(--space-4) + var(--space-1));
+    height: calc(var(--space-4) + var(--space-1));
+}
+
+/* RESIZE HANDLE --------------------------------------------------------------------------------------------------------------------------------- */
+.resizer {
+    width: var(--space-2);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: col-resize;
+    touch-action: none;
+}
+
+.resizer::after {
+    content: "";
+    width: calc(var(--border-width) * 2);
+    height: var(--space-6);
+    border-radius: var(--radius-full);
+    background: transparent;
+    transition:
+        background var(--duration-fast) var(--ease),
+        height var(--duration-fast) var(--ease);
+}
+
+.resizer:hover::after,
+.resizer:focus-visible::after {
+    background: var(--border-strong);
+    height: var(--space-8);
+}
+
+.resizerActive::after {
+    background: var(--accent);
+    height: calc(var(--space-8) + var(--space-4));
+}
+
+.resizerCollapsed {
+    cursor: default;
+    pointer-events: none;
+}
+
+.resizerCollapsed::after {
+    display: none;
+}
+
 /* RESPONSIVE ------------------------------------------------------------------------------------------------------------------------------------ */
 @media (max-width: 640px) {
     .sidebar {
-        width: 100%;
+        width: 100% !important;
         max-height: 40%;
+    }
+
+    .header {
+        min-width: 0;
+    }
+
+    .sidebarCollapsed .body {
+        display: none;
+    }
+
+    .resizer {
+        display: none;
     }
 }
