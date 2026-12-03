@@ -1,0 +1,30 @@
+/* STATUS BAR ------------------------------------------------------------------------------------------------------------------------------------ */
+.statusBar {
+    height: calc(var(--space-5) + var(--space-2));
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: 0 var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+    color: var(--text-subtle);
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.group {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.right {
+    margin-left: auto;
+}

@@ -1,11 +1,13 @@
 // LIBRARIES ---------------------------------------------------------------------------------------------------------------------------------------|
 import { useCallback, useState } from "react"
-
-// COMPONENTS --------------------------------------------------------------------------------------------------------------------------------------|
-import SplashScreen from "../components/SplashScreen/SplashScreen.tsx"
+import { BrowserRouter, Navigate, Route, Routes } from "react-router"
 
 // STYLES ------------------------------------------------------------------------------------------------------------------------------------------|
 import styles from "./App.module.css"
+
+// COMPONENTS --------------------------------------------------------------------------------------------------------------------------------------|
+import AppShell from "../components/AppShell/AppShell.tsx"
+import SplashScreen from "../components/SplashScreen/SplashScreen.tsx"
 
 // APPLICATION -------------------------------------------------------------------------------------------------------------------------------------|
 export default function App() {
@@ -16,12 +18,16 @@ export default function App() {
     }, [])
 
     return (
-        <>
+        <div className = {styles.app}>
             {showSplash && <SplashScreen onComplete = {handleSplashComplete} />}
-            
-            <main className = {styles.app}>
 
-            </main>
-        </>
+            <BrowserRouter>
+                <AppShell>
+                    <Routes>
+                        <Route path = "/" element = {null} />
+                    </Routes>
+                </AppShell>
+            </BrowserRouter>
+        </div>
     )
 }
