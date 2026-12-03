@@ -1,6 +1,8 @@
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
 
+import tauriConfig from "./src-tauri/tauri.conf.json" with { type: "json" }
+
 export default defineConfig({
     plugins: [react()],
     clearScreen: false,
@@ -10,5 +12,10 @@ export default defineConfig({
         watch: {
             ignored: ["**/src-tauri/**"]
         }
+    },
+
+    define: {
+        __APP_NAME__: JSON.stringify(tauriConfig.productName),
+        __APP_VERSION__: JSON.stringify(tauriConfig.version)
     }
 })
