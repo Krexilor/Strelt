@@ -97,3 +97,47 @@ export function HomeIcon({ className }: IconProps) {
         </svg>
     )
 }
+
+// UTILITY -----------------------------------------------------------------------------------------------------------------------------------------|
+
+// (1) Settings Icon
+export function SettingsIcon({ className }: IconProps) {
+    return (
+        <svg
+            className = {className}
+            viewBox = "0 0 16 16"
+            fill = "none"
+            stroke = "currentColor"
+            strokeWidth = "1.5"
+            strokeLinecap = "round"
+            strokeLinejoin = "round"
+            aria-hidden = "true"
+        >
+            <path
+                d = "M6.7 1.89 H9.3 L9.25 3.63 L11.16 4.73 L12.64 3.82 L13.94 6.07 L12.41 6.9 V9.1 L13.94 9.93 L12.64 12.18 L11.16 11.27 L9.25 12.37 L9.3 14.11 H6.7 L6.75 12.37 L4.84 11.27 L3.36 12.18 L2.06 9.93 L3.59 9.1 V6.9 L2.06 6.07 L3.36 3.82 L4.84 4.73 L6.75 3.63 Z M10.15 8 A2.15 2.15 0 1 0 5.85 8 A2.15 2.15 0 1 0 10.15 8 Z"
+                fill = "currentColor"
+                fillOpacity = "0.14"
+                fillRule = "evenodd"
+            />
+        </svg>
+    )
+}
+
+// (2) Close Icon
+export function CloseIcon({ className }: IconProps) {
+    return (
+        <svg
+            className = {className}
+            viewBox = "0 0 16 16"
+            fill = "none"
+            stroke = "currentColor"
+            strokeWidth = "1.5"
+            strokeLinecap = "round"
+            strokeLinejoin = "round"
+            aria-hidden = "true"
+        >
+            <line x1 = "4.5" y1 = "4.5" x2 = "11.5" y2 = "11.5" />
+            <line x1 = "11.5" y1 = "4.5" x2 = "4.5" y2 = "11.5" />
+        </svg>
+    )
+}

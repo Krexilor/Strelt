@@ -40,6 +40,49 @@
     border-bottom: var(--border-width) solid var(--border);
 }
 
+.topbarButton {
+    margin-left: auto;
+    width: var(--space-6);
+    height: var(--space-6);
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    transition:
+        background var(--duration-fast) var(--ease),
+        border-color var(--duration-fast) var(--ease),
+        color var(--duration-fast) var(--ease);
+}
+
+.topbarButton:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.topbarButton:active {
+    background: var(--surface-raised);
+}
+
+.topbarButtonActive {
+    background: var(--surface-raised);
+    border-color: var(--border);
+    color: var(--accent);
+}
+
+.topbarButtonActive:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+    color: var(--accent-hover);
+}
+
+.topbarIcon {
+    width: calc(var(--space-4) + var(--space-1));
+    height: calc(var(--space-4) + var(--space-1));
+}
+
 .content {
     flex: 1;
     min-height: 0;
