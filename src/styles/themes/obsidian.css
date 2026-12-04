@@ -1,0 +1,39 @@
+[data-theme = "obsidian"] {
+    color-scheme: dark;
+
+    /* Surfaces (low to high elevation) */
+    --bg: #0e1116;
+    --surface: #151a22;
+    --surface-raised: #1d2430;
+    --surface-hover: #262f3d;
+
+    /* Borders */
+    --border: #27303e;
+    --border-strong: #3b475a;
+
+    /* Text */
+    --text: #e8edf5;
+    --text-muted: #9da8ba;
+    --text-subtle: #6f7a8c;
+
+    /* Accent (azure) */
+    --accent: #5b9cf6;
+    --accent-hover: #78b0ff;
+    --accent-active: #4482da;
+    --accent-subtle: #16243a;
+    --accent-text: #0b1424;
+
+    /* Semantic */
+    --success: #62b886;
+    --success-subtle: #142a1e;
+    --warning: #e09b48;
+    --warning-subtle: #2e2112;
+    --danger: #e56a6a;
+    --danger-subtle: #2e1719;
+    --info: #5b9cf6;
+    --info-subtle: #16243a;
+
+    /* Interaction */
+    --focus-ring: var(--accent);
+    --selection-bg: #1f3657;
+}

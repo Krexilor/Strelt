@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import styles from "./SplashScreen.module.css"
 
 // CONFIG ------------------------------------------------------------------------------------------------------------------------------------------|
-import { APP_INFO } from "../../config/app.ts"
+import { APP_INFO } from "../../../config/app.ts"
 
 // TYPES -------------------------------------------------------------------------------------------------------------------------------------------|
 interface SplashScreenProps {

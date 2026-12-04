@@ -1,7 +1,10 @@
 /* TOKENS & THEMES ------------------------------------------------------------------------------------------------------------------------------- */
 @import "./tokens.css";
 @import "./themes/nocturne.css";
-@import "./themes/parchment.css";
+@import "./themes/obsidian.css";
+@import "./themes/verdant.css";
+@import "./themes/dusk.css";
+@import "./themes/ember.css";
 
 /* CSS RESETS ------------------------------------------------------------------------------------------------------------------------------------ */
 *,
@@ -92,7 +95,7 @@ hr {
 
 code, kbd, samp, pre {
     font-family: var(--font-mono);
-    font-size: 0.95em;
+    font-size: var(--code-font-size);
 }
 
 [hidden] {
@@ -114,6 +117,11 @@ code, kbd, samp, pre {
     color: var(--text);
 }
 
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+}
+
 ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -121,17 +129,21 @@ code, kbd, samp, pre {
 
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-corner {
-    background: var(--bg);
+    background: transparent;
+    margin: var(--space-2);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--border-strong);
-    border: 2px solid var(--bg);
+    background: color-mix(in srgb, var(--border-strong) 80%, transparent);
+    border: 3px solid transparent;
+    background-clip: padding-box;
     border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--text-subtle);
+    border: 3px solid transparent;
+    background-clip: padding-box;
 }
 
 /* RESPONSIVENESS -------------------------------------------------------------------------------------------------------------------------------- */

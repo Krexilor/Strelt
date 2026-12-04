@@ -6,11 +6,11 @@ import { useRef, useState } from "react"
 import styles from "./AppShell.module.css"
 
 // COMPONENTS --------------------------------------------------------------------------------------------------------------------------------------|
+import { SettingsIcon } from "../../icons/index.ts"
+
 import Sidebar from "../Sidebar/Sidebar.tsx"
 import StatusBar from "../StatusBar/StatusBar.tsx"
-import SettingsModal from "../SettingsModal/SettingsModal.tsx"
-
-import { SettingsIcon } from "../Icons/Icons.tsx"
+import SettingsModal from "../../settings/SettingsModal/SettingsModal.tsx"
 
 // TYPES -------------------------------------------------------------------------------------------------------------------------------------------|
 interface AppShellProps {

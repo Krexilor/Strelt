@@ -7,52 +7,52 @@ import styles from "./Sidebar.module.css"
 
 // COMPONENTS -------------------------------------------------------------------------------------------------------------------------------------|
 import SidebarItem from "./SidebarItem.tsx"
-import { SidebarCollapseIcon, SidebarExpandIcon, StreltMark } from "../Icons/Icons.tsx"
+import { SidebarCollapseIcon, SidebarExpandIcon, StreltMark } from "../../icons/index.ts"
 
 // CONFIG -------------------------------------------------------------------------------------------------------------------------------------------|
-import { APP_INFO } from "../../config/app.ts"
+import { APP_INFO } from "../../../config/app.ts"
 import { PRIMARY_NAV_ITEMS } from "./navigation.ts"
+import { DEFAULT_SIDEBAR_COLLAPSED, DEFAULT_SIDEBAR_WIDTH, SETTINGS_KEYS } from "../../../config/settings.ts"
+
+// HOOKS -------------------------------------------------------------------------------------------------------------------------------------------|
+import { usePersistentState } from "../../../hooks/usePersistentState.ts"
 
 // CONSTANTS ---------------------------------------------------------------------------------------------------------------------------------------|
-const DEFAULT_WIDTH = 240
 const MIN_WIDTH = 180
 const MAX_WIDTH = 420
 const COLLAPSED_WIDTH = 52
 const KEYBOARD_RESIZE_STEP = 16
-
-const STORAGE_WIDTH_KEY = "strelt.sidebar.width"
-const STORAGE_COLLAPSED_KEY = "strelt.sidebar.collapsed"
 
 // HELPERS -----------------------------------------------------------------------------------------------------------------------------------------|
 function clampWidth(width: number): number {
     return Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, width))
 }
 
-function readStoredWidth(): number {
-    try {
-        const raw = window.localStorage.getItem(STORAGE_WIDTH_KEY)
-        if (!raw) return DEFAULT_WIDTH
+const widthStorageOptions = {
+    parse: (raw: string) => {
         const parsed = Number(raw)
-        return Number.isFinite(parsed) ? clampWidth(parsed) : DEFAULT_WIDTH
-    }
-    catch {
-        return DEFAULT_WIDTH
-    }
+        return Number.isFinite(parsed) ? clampWidth(parsed) : DEFAULT_SIDEBAR_WIDTH
+    },
+    serialize: String
 }
 
-function readStoredCollapsed(): boolean {
-    try {
-        return window.localStorage.getItem(STORAGE_COLLAPSED_KEY) === "true"
-    }
-    catch {
-        return false
-    }
+const collapsedStorageOptions = {
+    parse: (raw: string) => raw === "true",
+    serialize: String
 }
 
 // SIDEBAR -----------------------------------------------------------------------------------------------------------------------------------------|
 export default function Sidebar() {
-    const [width, setWidth] = useState<number>(readStoredWidth)
-    const [collapsed, setCollapsed] = useState<boolean>(readStoredCollapsed)
+    const [width, setWidth] = usePersistentState<number>(
+        SETTINGS_KEYS.sidebarWidth,
+        DEFAULT_SIDEBAR_WIDTH,
+        widthStorageOptions
+    )
+    const [collapsed, setCollapsed] = usePersistentState<boolean>(
+        SETTINGS_KEYS.sidebarCollapsed,
+        DEFAULT_SIDEBAR_COLLAPSED,
+        collapsedStorageOptions
+    )
     const [isResizing, setIsResizing] = useState(false)
 
     const dragStartXRef = useRef(0)
@@ -60,25 +60,7 @@ export default function Sidebar() {
 
     const toggleCollapsed = useCallback(() => {
         setCollapsed((prev) => !prev)
-    }, [])
-
-    useEffect(() => {
-        try {
-            window.localStorage.setItem(STORAGE_WIDTH_KEY, String(width))
-        }
-        catch {
-            // Ignore storage errors in restricted contexts
-        }
-    }, [width])
-
-    useEffect(() => {
-        try {
-            window.localStorage.setItem(STORAGE_COLLAPSED_KEY, String(collapsed))
-        }
-        catch {
-            // Ignore storage errors in restricted contexts
-        }
-    }, [collapsed])
+    }, [setCollapsed])
 
     useEffect(() => {
         const handleShortcut = (event: KeyboardEvent) => {
@@ -143,7 +125,7 @@ export default function Sidebar() {
         }
         else if (event.key === "Home") {
             event.preventDefault()
-            setWidth(DEFAULT_WIDTH)
+            setWidth(DEFAULT_SIDEBAR_WIDTH)
         }
     }
 
@@ -220,7 +202,7 @@ export default function Sidebar() {
                 aria-valuenow = {width}
                 tabIndex = {collapsed ? -1 : 0}
                 onPointerDown = {handleResizePointerDown}
-                onDoubleClick = {() => setWidth(DEFAULT_WIDTH)}
+                onDoubleClick = {() => setWidth(DEFAULT_SIDEBAR_WIDTH)}
                 onKeyDown = {handleResizeKeyDown}
             />
         </>

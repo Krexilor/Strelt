@@ -87,7 +87,12 @@
     flex: 1;
     min-height: 0;
     overflow: auto;
+    scrollbar-gutter: stable;
     padding: var(--space-6);
+}
+
+.content::-webkit-scrollbar-track {
+    margin-block: var(--space-3);
 }
 
 /* RESPONSIVE ------------------------------------------------------------------------------------------------------------------------------------ */

@@ -1,20 +1,26 @@
 // LIBRARIES ---------------------------------------------------------------------------------------------------------------------------------------|
 import { useCallback, useState } from "react"
-import { BrowserRouter, Navigate, Route, Routes } from "react-router"
+import { BrowserRouter, Route, Routes } from "react-router"
 
 // STYLES ------------------------------------------------------------------------------------------------------------------------------------------|
 import styles from "./App.module.css"
 
 // COMPONENTS --------------------------------------------------------------------------------------------------------------------------------------|
-import AppShell from "../components/AppShell/AppShell.tsx"
-import SplashScreen from "../components/SplashScreen/SplashScreen.tsx"
+import AppShell from "../components/layout/AppShell/AppShell.tsx"
+import SplashScreen from "../components/feedback/SplashScreen/SplashScreen.tsx"
 
 // CONFIG ------------------------------------------------------------------------------------------------------------------------------------------|
 import { ROUTES } from "../config/routes.ts"
+import { readShowSplashPreference } from "../config/settings.ts"
+
+// HOOKS -------------------------------------------------------------------------------------------------------------------------------------------|
+import { useAppearanceSync } from "../hooks/useSettings.ts"
 
 // APPLICATION -------------------------------------------------------------------------------------------------------------------------------------|
 export default function App() {
-    const [showSplash, setShowSplash] = useState(true)
+    useAppearanceSync()
+
+    const [showSplash, setShowSplash] = useState<boolean>(readShowSplashPreference)
 
     const handleSplashComplete = useCallback(() => {
         setShowSplash(false)

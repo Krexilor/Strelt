@@ -1,0 +1,39 @@
+[data-theme = "ember"] {
+    color-scheme: dark;
+
+    /* Surfaces (low to high elevation) */
+    --bg: #141010;
+    --surface: #1d1717;
+    --surface-raised: #261f1f;
+    --surface-hover: #302727;
+
+    /* Borders */
+    --border: #332929;
+    --border-strong: #4a3b3b;
+
+    /* Text */
+    --text: #f2eae9;
+    --text-muted: #b0a09e;
+    --text-subtle: #827371;
+
+    /* Accent (copper coral) */
+    --accent: #e36d53;
+    --accent-hover: #f2856d;
+    --accent-active: #c95840;
+    --accent-subtle: #2e1915;
+    --accent-text: #1f0e0a;
+
+    /* Semantic */
+    --success: #79b574;
+    --success-subtle: #1b291a;
+    --warning: #e5a147;
+    --warning-subtle: #2e2112;
+    --danger: #eb6363;
+    --danger-subtle: #301717;
+    --info: #6aa4d9;
+    --info-subtle: #152330;
+
+    /* Interaction */
+    --focus-ring: var(--accent);
+    --selection-bg: #4a231c;
+}

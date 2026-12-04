@@ -1,0 +1,39 @@
+[data-theme = "dusk"] {
+    color-scheme: dark;
+
+    /* Surfaces (low to high elevation) */
+    --bg: #121016;
+    --surface: #1a1721;
+    --surface-raised: #231f2c;
+    --surface-hover: #2c2738;
+
+    /* Borders */
+    --border: #2e293a;
+    --border-strong: #453e56;
+
+    /* Text */
+    --text: #edeaf4;
+    --text-muted: #a69fb8;
+    --text-subtle: #78718a;
+
+    /* Accent (violet) */
+    --accent: #9d7df2;
+    --accent-hover: #b397ff;
+    --accent-active: #8565d9;
+    --accent-subtle: #231c36;
+    --accent-text: #151024;
+
+    /* Semantic */
+    --success: #70b882;
+    --success-subtle: #19291e;
+    --warning: #e0954a;
+    --warning-subtle: #2e2014;
+    --danger: #e56a75;
+    --danger-subtle: #2e181d;
+    --info: #70a5e8;
+    --info-subtle: #172336;
+
+    /* Interaction */
+    --focus-ring: var(--accent);
+    --selection-bg: #352957;
+}

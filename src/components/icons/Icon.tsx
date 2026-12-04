@@ -1,7 +1,5 @@
 // TYPES -------------------------------------------------------------------------------------------------------------------------------------------|
-export interface IconProps {
-    className?: string
-}
+import type { IconProps } from "./types.ts"
 
 // BRAND -------------------------------------------------------------------------------------------------------------------------------------------|
 export function StreltMark({ className }: IconProps) {
@@ -138,6 +136,78 @@ export function CloseIcon({ className }: IconProps) {
         >
             <line x1 = "4.5" y1 = "4.5" x2 = "11.5" y2 = "11.5" />
             <line x1 = "11.5" y1 = "4.5" x2 = "4.5" y2 = "11.5" />
+        </svg>
+    )
+}
+
+// (3) Appearance Icon
+export function AppearanceIcon({ className }: IconProps) {
+    return (
+        <svg
+            className = {className}
+            viewBox = "0 0 16 16"
+            fill = "none"
+            stroke = "currentColor"
+            strokeWidth = "1.5"
+            strokeLinecap = "round"
+            strokeLinejoin = "round"
+            aria-hidden = "true"
+        >
+            <circle cx = "8" cy = "8" r = "5.5" />
+            <path
+                d = "M8 2.5 A5.5 5.5 0 0 1 8 13.5 Z"
+                fill = "currentColor"
+                fillOpacity = "0.22"
+            />
+        </svg>
+    )
+}
+
+// (4) General Icon
+export function GeneralIcon({ className }: IconProps) {
+    return (
+        <svg
+            className = {className}
+            viewBox = "0 0 16 16"
+            fill = "none"
+            stroke = "currentColor"
+            strokeWidth = "1.5"
+            strokeLinecap = "round"
+            strokeLinejoin = "round"
+            aria-hidden = "true"
+        >
+            <path d = "M2.5 5 H4.25" />
+            <path d = "M7.75 5 H13.5" />
+            <circle cx = "6" cy = "5" r = "1.75" fill = "currentColor" fillOpacity = "0.14" />
+            <path d = "M2.5 11 H8.25" />
+            <path d = "M11.75 11 H13.5" />
+            <circle cx = "10" cy = "11" r = "1.75" fill = "currentColor" fillOpacity = "0.14" />
+        </svg>
+    )
+}
+
+// (5) About Icon
+export function AboutIcon({ className }: IconProps) {
+    return (
+        <svg
+            className = {className}
+            viewBox = "0 0 16 16"
+            fill = "none"
+            stroke = "currentColor"
+            strokeWidth = "1.5"
+            strokeLinecap = "round"
+            strokeLinejoin = "round"
+            aria-hidden = "true"
+        >
+            <circle
+                cx = "8"
+                cy = "8"
+                r = "5.5"
+                fill = "currentColor"
+                fillOpacity = "0.14"
+            />
+            <path d = "M8 7.5 V11" />
+            <circle cx = "8" cy = "5.1" r = "0.7" fill = "currentColor" stroke = "none" />
         </svg>
     )
 }

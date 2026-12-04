@@ -7,7 +7,19 @@ import { useEffect, useId, useRef, useState } from "react"
 import styles from "./SettingsModal.module.css"
 
 // COMPONENTS --------------------------------------------------------------------------------------------------------------------------------------|
-import { CloseIcon } from "../Icons/Icons.tsx"
+import { CloseIcon } from "../../icons/index.ts"
+
+import AboutSection from "./sections/AboutSection.tsx"
+import GeneralSection from "./sections/GeneralSection.tsx"
+import AppearanceSection from "./sections/AppearanceSection.tsx"
+
+// CONFIG ------------------------------------------------------------------------------------------------------------------------------------------|
+import { SETTINGS_TABS } from "./settingsNav.ts"
+import type { SettingsTabId } from "./settingsNav.ts"
+import { relaunchApplication, resetAllAppSettings } from "../../../config/settings.ts"
+
+// HOOKS -------------------------------------------------------------------------------------------------------------------------------------------|
+import { useSettings } from "../../../hooks/useSettings.ts"
 
 // CONSTANTS ---------------------------------------------------------------------------------------------------------------------------------------|
 const EXIT_DURATION_MS = 120
@@ -26,6 +38,18 @@ export default function SettingsModal({ open, onClose, triggerRef, restoreFocus 
     const panelRef = useRef<HTMLDivElement>(null)
     const wasOpenRef = useRef(false)
     const [rendered, setRendered] = useState(open)
+    const [activeTab, setActiveTab] = useState<SettingsTabId>("appearance")
+
+    const {
+        theme,
+        setTheme,
+        uiScale,
+        setUiScale,
+        codeFontSize,
+        setCodeFontSize,
+        showSplash,
+        setShowSplash
+    } = useSettings()
 
     const isExiting = rendered && !open
 
@@ -75,6 +99,11 @@ export default function SettingsModal({ open, onClose, triggerRef, restoreFocus 
 
     if (!rendered) return null
 
+    const handleResetAllSettings = () => {
+        resetAllAppSettings()
+        relaunchApplication()
+    }
+
     const backdropClasses = [
         styles.backdrop,
         isExiting ? styles.backdropExiting : ""
@@ -120,7 +149,53 @@ export default function SettingsModal({ open, onClose, triggerRef, restoreFocus 
                     </div>
                 </div>
 
-                <div className = {styles.body} />
+                <div className = {styles.layout}>
+                    <nav className = {styles.nav} aria-label = "Settings sections">
+                        {SETTINGS_TABS.map((tab) => {
+                            const Icon = tab.icon
+                            const isActive = activeTab === tab.id
+
+                            return (
+                                <button
+                                    key = {tab.id}
+                                    type = "button"
+                                    aria-current = {isActive ? "page" : undefined}
+                                    className = {[
+                                        styles.navTab,
+                                        isActive ? styles.navTabActive : ""
+                                    ].filter(Boolean).join(" ")}
+                                    onClick = {() => setActiveTab(tab.id)}
+                                >
+                                    <Icon className = {styles.navTabIcon} />
+                                    <span>{tab.label}</span>
+                                </button>
+                            )
+                        })}
+                    </nav>
+
+                    <div className = {styles.pane}>
+                        {activeTab === "appearance" && (
+                            <AppearanceSection
+                                theme = {theme}
+                                onThemeChange = {setTheme}
+                                uiScale = {uiScale}
+                                onUiScaleChange = {setUiScale}
+                                codeFontSize = {codeFontSize}
+                                onCodeFontSizeChange = {setCodeFontSize}
+                            />
+                        )}
+
+                        {activeTab === "general" && (
+                            <GeneralSection
+                                showSplash = {showSplash}
+                                onShowSplashChange = {setShowSplash}
+                                onResetAllSettings = {handleResetAllSettings}
+                            />
+                        )}
+
+                        {activeTab === "about" && <AboutSection />}
+                    </div>
+                </div>
             </div>
         </div>,
         document.body
