@@ -158,6 +158,63 @@
     height: calc(var(--space-4) + var(--space-1));
 }
 
+/* NAVIGATION ITEMS ------------------------------------------------------------------------------------------------------------------------------ */
+.navItem {
+    height: calc(var(--space-6) + var(--space-1));
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    white-space: nowrap;
+    text-decoration: none;
+    font-size: var(--text-base);
+    font-weight: var(--weight-medium);
+    color: var(--text-muted);
+    -webkit-user-select: none;
+    user-select: none;
+    transition:
+        background var(--duration-fast) var(--ease),
+        color var(--duration-fast) var(--ease);
+}
+
+.navItem:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.navItemActive {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.navItemActive .navIcon {
+    color: var(--accent);
+}
+
+.navIcon {
+    width: calc(var(--space-4) + var(--space-1));
+    height: calc(var(--space-4) + var(--space-1));
+    flex-shrink: 0;
+}
+
+.navLabel {
+    opacity: 1;
+    transition: opacity var(--duration-fast) var(--ease);
+}
+
+.sidebarCollapsed .navLabel {
+    opacity: 0;
+}
+
+.separator {
+    height: var(--border-width);
+    margin: var(--space-2) 0;
+    border: none;
+    background: var(--border);
+}
+
 /* RESIZE HANDLE --------------------------------------------------------------------------------------------------------------------------------- */
 .resizer {
     width: var(--space-2);

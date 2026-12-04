@@ -74,3 +74,23 @@ export function SidebarExpandIcon({ className }: IconProps) {
         </svg>
     )
 }
+
+// (3) Home Icon
+export function HomeIcon({ className }: IconProps) {
+    return (
+        <svg
+            className = {className}
+            viewBox = "0 0 16 16"
+            fill = "none"
+            stroke = "currentColor"
+            strokeWidth = "1.4"
+            strokeLinecap = "round"
+            strokeLinejoin = "round"
+            aria-hidden = "true"
+        >
+            <path d = "M2.5 7.5 L8 2.75 L13.5 7.5" />
+            <path d = "M3.75 6.5 V12.5 C3.75 13.05 4.2 13.5 4.75 13.5 H11.25 C11.8 13.5 12.25 13.05 12.25 12.5 V6.5" />
+            <path d = "M6.5 13.5 V10 H9.5 V13.5" />
+        </svg>
+    )
+}

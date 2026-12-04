@@ -9,6 +9,9 @@ import styles from "./App.module.css"
 import AppShell from "../components/AppShell/AppShell.tsx"
 import SplashScreen from "../components/SplashScreen/SplashScreen.tsx"
 
+// CONFIG ------------------------------------------------------------------------------------------------------------------------------------------|
+import { ROUTES } from "../config/routes.ts"
+
 // APPLICATION -------------------------------------------------------------------------------------------------------------------------------------|
 export default function App() {
     const [showSplash, setShowSplash] = useState(true)
@@ -24,7 +27,7 @@ export default function App() {
             <BrowserRouter>
                 <AppShell>
                     <Routes>
-                        <Route path = "/" element = {null} />
+                        <Route path = {ROUTES.home} element = {null} />
                     </Routes>
                 </AppShell>
             </BrowserRouter>

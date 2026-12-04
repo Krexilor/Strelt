@@ -6,10 +6,12 @@ import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerE
 import styles from "./Sidebar.module.css"
 
 // COMPONENTS -------------------------------------------------------------------------------------------------------------------------------------|
+import SidebarItem from "./SidebarItem.tsx"
 import { SidebarCollapseIcon, SidebarExpandIcon, StreltMark } from "../Icons/Icons.tsx"
 
 // CONFIG -------------------------------------------------------------------------------------------------------------------------------------------|
 import { APP_INFO } from "../../config/app.ts"
+import { PRIMARY_NAV_ITEMS } from "./navigation.ts"
 
 // CONSTANTS ---------------------------------------------------------------------------------------------------------------------------------------|
 const DEFAULT_WIDTH = 240
@@ -199,7 +201,13 @@ export default function Sidebar() {
                     </button>
                 </div>
 
-                <nav className = {styles.body} aria-label = "Primary navigation" />
+                <nav className = {styles.body} aria-label = "Primary navigation">
+                    {PRIMARY_NAV_ITEMS.map((item) => (
+                        <SidebarItem key = {item.id} item = {item} collapsed = {collapsed} />
+                    ))}
+
+                    <hr className = {styles.separator} />
+                </nav>
             </aside>
 
             <div
