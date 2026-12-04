@@ -28,3 +28,7 @@
 .right {
     margin-left: auto;
 }
+
+.version {
+    color: var(--text-subtle);
+}
