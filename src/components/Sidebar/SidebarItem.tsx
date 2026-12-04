@@ -26,7 +26,9 @@ export default function SidebarItem({ item, collapsed }: SidebarItemProps) {
                 isActive ? styles.navItemActive : ""
             ].filter(Boolean).join(" ")}
         >
-            <Icon className = {styles.navIcon} />
+            <span className = {styles.navIconBox}>
+                <Icon className = {styles.navIcon} />
+            </span>
             <span className = {styles.navLabel}>{item.label}</span>
         </NavLink>
     )

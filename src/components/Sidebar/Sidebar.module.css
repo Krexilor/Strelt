@@ -160,52 +160,141 @@
 
 /* NAVIGATION ITEMS ------------------------------------------------------------------------------------------------------------------------------ */
 .navItem {
+    position: relative;
+    width: 100%;
     height: calc(var(--space-6) + var(--space-1));
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    padding: 0 var(--space-2);
+    padding: 0 var(--space-3) 0 0;
+    border: var(--border-width) solid transparent;
     border-radius: var(--radius-md);
     overflow: hidden;
     white-space: nowrap;
     text-decoration: none;
-    font-size: var(--text-base);
+    font-size: var(--text-sm);
     font-weight: var(--weight-medium);
+    line-height: var(--leading-normal);
     color: var(--text-muted);
     -webkit-user-select: none;
     user-select: none;
+    transform: scale(1);
     transition:
         background var(--duration-fast) var(--ease),
-        color var(--duration-fast) var(--ease);
+        border-color var(--duration-fast) var(--ease),
+        color var(--duration-fast) var(--ease),
+        transform var(--duration-fast) var(--ease),
+        padding-right var(--duration-base) var(--ease);
+}
+
+.navItem::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--surface-hover);
+    opacity: 0;
+    transform: scaleX(0.92);
+    transform-origin: left center;
+    pointer-events: none;
+    transition:
+        opacity var(--duration-fast) var(--ease),
+        transform var(--duration-base) var(--ease);
 }
 
 .navItem:hover {
-    background: var(--surface-hover);
     color: var(--text);
+    border-color: var(--border);
+    text-decoration: none;
+}
+
+.navItem:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.navItem:active {
+    transform: scale(0.97);
 }
 
 .navItemActive {
-    background: var(--surface-hover);
+    background: var(--accent-subtle);
+    border-color: var(--border-strong);
     color: var(--text);
 }
 
-.navItemActive .navIcon {
-    color: var(--accent);
+.navItemActive::before {
+    background: var(--surface-raised);
+    opacity: 0;
+}
+
+.navItemActive:hover {
+    border-color: var(--border-strong);
+}
+
+.navItemActive:hover::before {
+    opacity: 0.45;
+}
+
+.sidebarCollapsed .navItem {
+    padding-right: 0;
+}
+
+.navIconBox {
+    position: relative;
+    z-index: 1;
+    width: calc(var(--space-6) + var(--space-1) - var(--border-width) * 2);
+    height: 100%;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .navIcon {
     width: calc(var(--space-4) + var(--space-1));
     height: calc(var(--space-4) + var(--space-1));
     flex-shrink: 0;
+    transform: translateY(0) scale(1);
+    transition:
+        color var(--duration-fast) var(--ease),
+        transform var(--duration-base) var(--ease);
+}
+
+.navItem:hover .navIcon {
+    transform: translateY(-1px) scale(1.1);
+}
+
+.navItem:active .navIcon {
+    transform: translateY(0) scale(0.9);
+}
+
+.navItemActive .navIcon {
+    color: var(--accent);
+}
+
+.navItemActive:hover .navIcon {
+    color: var(--accent-hover);
 }
 
 .navLabel {
+    position: relative;
+    z-index: 1;
     opacity: 1;
-    transition: opacity var(--duration-fast) var(--ease);
+    transform: translateX(0);
+    transition:
+        opacity var(--duration-fast) var(--ease),
+        transform var(--duration-fast) var(--ease);
+}
+
+.navItem:hover .navLabel {
+    transform: translateX(calc(var(--border-width) * 2));
 }
 
 .sidebarCollapsed .navLabel {
     opacity: 0;
+    transform: translateX(calc(var(--space-1) * -1));
+    pointer-events: none;
 }
 
 .separator {

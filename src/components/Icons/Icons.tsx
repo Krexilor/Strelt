@@ -83,14 +83,17 @@ export function HomeIcon({ className }: IconProps) {
             viewBox = "0 0 16 16"
             fill = "none"
             stroke = "currentColor"
-            strokeWidth = "1.4"
+            strokeWidth = "1.5"
             strokeLinecap = "round"
             strokeLinejoin = "round"
             aria-hidden = "true"
         >
-            <path d = "M2.5 7.5 L8 2.75 L13.5 7.5" />
-            <path d = "M3.75 6.5 V12.5 C3.75 13.05 4.2 13.5 4.75 13.5 H11.25 C11.8 13.5 12.25 13.05 12.25 12.5 V6.5" />
-            <path d = "M6.5 13.5 V10 H9.5 V13.5" />
+            <path
+                d = "M2.75 7.15 C2.75 6.77 2.92 6.4 3.22 6.16 L7.37 2.78 C7.74 2.48 8.26 2.48 8.63 2.78 L12.78 6.16 C13.08 6.4 13.25 6.77 13.25 7.15 V12.25 C13.25 12.94 12.69 13.5 12 13.5 H4 C3.31 13.5 2.75 12.94 2.75 12.25 Z"
+                fill = "currentColor"
+                fillOpacity = "0.14"
+            />
+            <path d = "M8 13.5 V9.5" />
         </svg>
     )
 }
