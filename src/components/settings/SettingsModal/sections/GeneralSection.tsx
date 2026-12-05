@@ -36,7 +36,7 @@ export default function GeneralSection({
                     <div className = {styles.rowInfo}>
                         <span className = {styles.rowLabel}>Show splash screen on launch</span>
                         <span className = {styles.rowDescription}>
-                            Play the startup emblem animation when opening Strelt.
+                            Play the startup emblem transition when opening {APP_INFO.name}.
                         </span>
                     </div>
 

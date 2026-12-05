@@ -54,7 +54,11 @@ export function removePersistentKeys(keys: readonly string[]): void {
 }
 
 // HOOK --------------------------------------------------------------------------------------------------------------------------------------------|
-export function usePersistentState<T>(key: string, defaultValue: T, options?: PersistentStateOptions<T>): [T, (next: T | ((prev: T) => T)) => void] {
+export function usePersistentState<T>(
+    key: string,
+    defaultValue: T,
+    options?: PersistentStateOptions<T>
+): [T, (next: T | ((prev: T) => T)) => void] {
     const [value, setValue] = useState<T>(() => readFromStorage(key, defaultValue, options?.parse))
 
     const valueRef = useRef(value)

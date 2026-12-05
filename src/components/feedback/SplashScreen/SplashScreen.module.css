@@ -8,38 +8,66 @@
     justify-content: center;
     padding: var(--space-6);
     overflow: hidden;
-    background: var(--bg);
     color: var(--text);
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    transition:
-        opacity var(--duration-base) var(--ease),
-        transform var(--duration-base) var(--ease);
-    -webkit-user-select: none;        
-        user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
-.splashExiting {
-    opacity: 0;
-    transform: translateY(calc(var(--space-2) * -1)) scale(0.985);
+.splashFlying {
     pointer-events: none;
+}
+
+.backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    opacity: 1;
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+}
+
+.splashFlying .backdrop {
+    opacity: 0;
+}
+
+.ambientGlow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 50% 48%,
+        color-mix(in srgb, var(--accent) 13%, transparent) 0%,
+        color-mix(in srgb, var(--accent) 4%, transparent) 26%,
+        transparent 58%
+    );
+    opacity: 0;
+    transform: scale(0.92);
+    animation: glowBloom 720ms cubic-bezier(0.22, 1, 0.36, 1) 60ms forwards;
 }
 
 /* HORIZONTAL LOCKUP ----------------------------------------------------------------------------------------------------------------------------- */
 .lockup {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     gap: var(--space-4);
 }
 
 /* EMBLEM ---------------------------------------------------------------------------------------------------------------------------------------- */
+.markFlight {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    will-change: transform;
+}
+
 .markWrapper {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transform: translateX(calc(var(--space-8) + var(--space-4)));
-    animation: markSlideLeft 460ms var(--ease) 640ms forwards;
+    transform: translateX(calc(var(--space-8) + var(--space-3)));
+    animation: markSlideLeft 440ms cubic-bezier(0.22, 1, 0.36, 1) 600ms forwards;
 }
 
 .mark {
@@ -60,24 +88,24 @@
     fill: var(--accent-hover);
     stroke: var(--accent-hover);
     animation:
-        strokeDraw 460ms var(--ease) 40ms forwards,
-        fillIgnite 280ms var(--ease) 380ms forwards;
+        strokeDraw 440ms var(--ease) 40ms forwards,
+        fillIgnite 260ms var(--ease) 360ms forwards;
 }
 
 .facetRightPath {
     fill: var(--accent-active);
     stroke: var(--accent-active);
     animation:
-        strokeDraw 460ms var(--ease) 100ms forwards,
-        fillIgnite 280ms var(--ease) 420ms forwards;
+        strokeDraw 440ms var(--ease) 100ms forwards,
+        fillIgnite 260ms var(--ease) 400ms forwards;
 }
 
 .facetTrailPath {
     fill: var(--accent);
     stroke: var(--accent);
     animation:
-        strokeDraw 360ms var(--ease) 180ms forwards,
-        fillIgnite 260ms var(--ease) 460ms forwards;
+        strokeDraw 340ms var(--ease) 170ms forwards,
+        fillIgnite 240ms var(--ease) 440ms forwards;
 }
 
 /* DIVIDER & WORDMARK ---------------------------------------------------------------------------------------------------------------------------- */
@@ -89,7 +117,8 @@
     transform-origin: center;
     transform: scaleY(0);
     opacity: 0;
-    animation: dividerGrow 360ms var(--ease) 700ms forwards;
+    animation: dividerGrow 340ms cubic-bezier(0.22, 1, 0.36, 1) 660ms forwards;
+    transition: opacity 180ms var(--ease), transform 180ms var(--ease);
 }
 
 .wordmarkMask {
@@ -98,6 +127,18 @@
     overflow: hidden;
     display: flex;
     align-items: center;
+    transition: opacity 180ms var(--ease), transform 200ms var(--ease);
+}
+
+.splashFlying .divider {
+    animation: none;
+    opacity: 0;
+    transform: scaleY(0.4);
+}
+
+.splashFlying .wordmarkMask {
+    opacity: 0;
+    transform: translateX(calc(var(--space-2) * -1));
 }
 
 .title {
@@ -109,10 +150,21 @@
     white-space: nowrap;
     opacity: 0;
     transform: translateX(calc(var(--space-5) * -1));
-    animation: wordmarkReveal 420ms var(--ease) 760ms forwards;
+    animation: wordmarkReveal 400ms cubic-bezier(0.22, 1, 0.36, 1) 720ms forwards;
 }
 
 /* KEYFRAMES ------------------------------------------------------------------------------------------------------------------------------------- */
+@keyframes glowBloom {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 @keyframes strokeDraw {
     from {
         stroke-dashoffset: 100;
@@ -133,7 +185,7 @@
 
 @keyframes markSlideLeft {
     from {
-        transform: translateX(calc(var(--space-8) + var(--space-4)));
+        transform: translateX(calc(var(--space-8) + var(--space-3)));
     }
     to {
         transform: translateX(0);
@@ -164,12 +216,23 @@
 
 /* REDUCED MOTION -------------------------------------------------------------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+    .backdrop,
+    .ambientGlow,
     .markWrapper,
     .divider,
+    .wordmarkMask,
     .title {
         opacity: 1;
         transform: none;
         animation: none;
+    }
+
+    .splashFlying .backdrop,
+    .splashFlying .divider,
+    .splashFlying .wordmarkMask,
+    .splashFlying .markFlight {
+        opacity: 0;
+        transition: opacity 150ms linear;
     }
 
     .facetLeftPath,

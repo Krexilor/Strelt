@@ -20,18 +20,35 @@ import { useAppearanceSync } from "../hooks/useSettings.ts"
 export default function App() {
     useAppearanceSync()
 
-    const [showSplash, setShowSplash] = useState<boolean>(readShowSplashPreference)
+    const [splashEnabledOnBoot] = useState<boolean>(readShowSplashPreference)
+    const [showSplash, setShowSplash] = useState<boolean>(splashEnabledOnBoot)
+    const [shellRevealed, setShellRevealed] = useState<boolean>(!splashEnabledOnBoot)
+    const [logoHidden, setLogoHidden] = useState<boolean>(splashEnabledOnBoot)
+
+    const handleStartReveal = useCallback(() => {
+        setShellRevealed(true)
+    }, [])
 
     const handleSplashComplete = useCallback(() => {
+        setLogoHidden(false)
         setShowSplash(false)
     }, [])
 
     return (
         <div className = {styles.app}>
-            {showSplash && <SplashScreen onComplete = {handleSplashComplete} />}
+            {showSplash && (
+                <SplashScreen
+                    onStartReveal = {handleStartReveal}
+                    onComplete = {handleSplashComplete}
+                />
+            )}
 
             <BrowserRouter>
-                <AppShell>
+                <AppShell
+                    revealReady = {shellRevealed}
+                    animateReveal = {splashEnabledOnBoot}
+                    logoHidden = {logoHidden}
+                >
                     <Routes>
                         <Route path = {ROUTES.home} element = {null} />
                     </Routes>

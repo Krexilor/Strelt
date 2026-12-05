@@ -8,7 +8,6 @@ import styles from "./SettingsModal.module.css"
 
 // COMPONENTS --------------------------------------------------------------------------------------------------------------------------------------|
 import { CloseIcon } from "../../icons/index.ts"
-
 import AboutSection from "./sections/AboutSection.tsx"
 import GeneralSection from "./sections/GeneralSection.tsx"
 import AppearanceSection from "./sections/AppearanceSection.tsx"
@@ -22,7 +21,7 @@ import { relaunchApplication, resetAllAppSettings } from "../../../config/settin
 import { useSettings } from "../../../hooks/useSettings.ts"
 
 // CONSTANTS ---------------------------------------------------------------------------------------------------------------------------------------|
-const EXIT_DURATION_MS = 120
+const EXIT_DURATION_MS = 140
 
 // TYPES -------------------------------------------------------------------------------------------------------------------------------------------|
 interface SettingsModalProps {
@@ -45,8 +44,8 @@ export default function SettingsModal({ open, onClose, triggerRef, restoreFocus 
         setTheme,
         uiScale,
         setUiScale,
-        codeFontSize,
-        setCodeFontSize,
+        reduceMotion,
+        setReduceMotion,
         showSplash,
         setShowSplash
     } = useSettings()
@@ -104,6 +103,8 @@ export default function SettingsModal({ open, onClose, triggerRef, restoreFocus 
         relaunchApplication()
     }
 
+    const activeTabMeta = SETTINGS_TABS.find((tab) => tab.id === activeTab)
+
     const backdropClasses = [
         styles.backdrop,
         isExiting ? styles.backdropExiting : ""
@@ -132,7 +133,15 @@ export default function SettingsModal({ open, onClose, triggerRef, restoreFocus 
                 aria-labelledby = {titleId}
             >
                 <div className = {styles.header}>
-                    <h2 id = {titleId} className = {styles.title}>Settings</h2>
+                    <div className = {styles.headerTitleGroup}>
+                        <h2 id = {titleId} className = {styles.title}>Settings</h2>
+                        {activeTabMeta && (
+                            <>
+                                <span className = {styles.titleDivider} aria-hidden = "true">/</span>
+                                <span className = {styles.titleSection}>{activeTabMeta.label}</span>
+                            </>
+                        )}
+                    </div>
 
                     <div className = {styles.headerActions}>
                         <span className = {styles.escHint} aria-hidden = "true">Esc</span>
@@ -174,26 +183,28 @@ export default function SettingsModal({ open, onClose, triggerRef, restoreFocus 
                     </nav>
 
                     <div className = {styles.pane}>
-                        {activeTab === "appearance" && (
-                            <AppearanceSection
-                                theme = {theme}
-                                onThemeChange = {setTheme}
-                                uiScale = {uiScale}
-                                onUiScaleChange = {setUiScale}
-                                codeFontSize = {codeFontSize}
-                                onCodeFontSizeChange = {setCodeFontSize}
-                            />
-                        )}
+                        <div key = {activeTab} className = {styles.sectionFrame}>
+                            {activeTab === "appearance" && (
+                                <AppearanceSection
+                                    theme = {theme}
+                                    onThemeChange = {setTheme}
+                                    uiScale = {uiScale}
+                                    onUiScaleChange = {setUiScale}
+                                    reduceMotion = {reduceMotion}
+                                    onReduceMotionChange = {setReduceMotion}
+                                />
+                            )}
 
-                        {activeTab === "general" && (
-                            <GeneralSection
-                                showSplash = {showSplash}
-                                onShowSplashChange = {setShowSplash}
-                                onResetAllSettings = {handleResetAllSettings}
-                            />
-                        )}
+                            {activeTab === "general" && (
+                                <GeneralSection
+                                    showSplash = {showSplash}
+                                    onShowSplashChange = {setShowSplash}
+                                    onResetAllSettings = {handleResetAllSettings}
+                                />
+                            )}
 
-                        {activeTab === "about" && <AboutSection />}
+                            {activeTab === "about" && <AboutSection />}
+                        </div>
                     </div>
                 </div>
             </div>

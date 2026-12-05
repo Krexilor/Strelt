@@ -20,8 +20,15 @@ import { usePersistentState } from "../../../hooks/usePersistentState.ts"
 // CONSTANTS ---------------------------------------------------------------------------------------------------------------------------------------|
 const MIN_WIDTH = 180
 const MAX_WIDTH = 420
-const COLLAPSED_WIDTH = 52
+const COLLAPSED_WIDTH = 54
 const KEYBOARD_RESIZE_STEP = 16
+
+// TYPES -------------------------------------------------------------------------------------------------------------------------------------------|
+interface SidebarProps {
+    revealed?: boolean
+    animateReveal?: boolean
+    logoHidden?: boolean
+}
 
 // HELPERS -----------------------------------------------------------------------------------------------------------------------------------------|
 function clampWidth(width: number): number {
@@ -42,7 +49,11 @@ const collapsedStorageOptions = {
 }
 
 // SIDEBAR -----------------------------------------------------------------------------------------------------------------------------------------|
-export default function Sidebar() {
+export default function Sidebar({
+    revealed = true,
+    animateReveal = false,
+    logoHidden = false
+}: SidebarProps) {
     const [width, setWidth] = usePersistentState<number>(
         SETTINGS_KEYS.sidebarWidth,
         DEFAULT_SIDEBAR_WIDTH,
@@ -102,7 +113,7 @@ export default function Sidebar() {
             window.removeEventListener("pointerup", stopResizing)
             window.removeEventListener("pointercancel", stopResizing)
         }
-    }, [isResizing])
+    }, [isResizing, setWidth])
 
     const handleResizePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
         if (collapsed || event.button !== 0) return
@@ -132,14 +143,28 @@ export default function Sidebar() {
     const sidebarClasses = [
         styles.sidebar,
         isResizing ? styles.sidebarResizing : "",
-        collapsed ? styles.sidebarCollapsed : ""
+        collapsed ? styles.sidebarCollapsed : "",
+        !revealed ? styles.sidebarHidden : "",
+        animateReveal && revealed ? styles.sidebarReveal : ""
     ].filter(Boolean).join(" ")
 
     const resizerClasses = [
         styles.resizer,
         isResizing ? styles.resizerActive : "",
-        collapsed ? styles.resizerCollapsed : ""
+        collapsed ? styles.resizerCollapsed : "",
+        !revealed ? styles.resizerHidden : ""
     ].filter(Boolean).join(" ")
+
+    const logoAnchorClasses = [
+        styles.logoAnchor,
+        logoHidden ? styles.logoAnchorHidden : ""
+    ].filter(Boolean).join(" ")
+
+    const brandLogo = (
+        <span className = {logoAnchorClasses} data-strelt-logo-target = "true">
+            <StreltMark className = {styles.logo} />
+        </span>
+    )
 
     return (
         <>
@@ -158,12 +183,12 @@ export default function Sidebar() {
                                 aria-label = "Expand sidebar"
                                 title = "Expand sidebar (Ctrl+B)"
                             >
-                                <StreltMark className = {styles.logo} />
+                                {brandLogo}
                                 <SidebarExpandIcon className = {styles.railExpandIcon} />
                             </button>
                         ) : (
                             <span className = {styles.logoSlot}>
-                                <StreltMark className = {styles.logo} />
+                                {brandLogo}
                             </span>
                         )}
 

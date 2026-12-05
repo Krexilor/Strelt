@@ -3,14 +3,13 @@ import { useEffect } from "react"
 
 // CONFIG ------------------------------------------------------------------------------------------------------------------------------------------|
 import type { ThemeId } from "../config/themes.ts"
-import type { CodeFontSize, UiScale } from "../config/settings.ts"
+import type { UiScale } from "../config/settings.ts"
 import {
-    applyCodeFontSize,
+    applyReduceMotion,
     applyTheme,
     applyUiScale,
     DEFAULT_SETTINGS,
     parseBooleanSetting,
-    parseCodeFontSize,
     parseThemeId,
     parseUiScale,
     SETTINGS_KEYS
@@ -30,8 +29,8 @@ const uiScaleOptions = {
     serialize: String
 }
 
-const codeFontSizeOptions = {
-    parse: parseCodeFontSize,
+const reduceMotionOptions = {
+    parse: (raw: string) => parseBooleanSetting(raw, DEFAULT_SETTINGS.reduceMotion),
     serialize: String
 }
 
@@ -52,10 +51,10 @@ export function useSettings() {
         DEFAULT_SETTINGS.uiScale,
         uiScaleOptions
     )
-    const [codeFontSize, setCodeFontSize] = usePersistentState<CodeFontSize>(
-        SETTINGS_KEYS.codeFontSize,
-        DEFAULT_SETTINGS.codeFontSize,
-        codeFontSizeOptions
+    const [reduceMotion, setReduceMotion] = usePersistentState<boolean>(
+        SETTINGS_KEYS.reduceMotion,
+        DEFAULT_SETTINGS.reduceMotion,
+        reduceMotionOptions
     )
     const [showSplash, setShowSplash] = usePersistentState<boolean>(
         SETTINGS_KEYS.showSplash,
@@ -68,15 +67,15 @@ export function useSettings() {
         setTheme,
         uiScale,
         setUiScale,
-        codeFontSize,
-        setCodeFontSize,
+        reduceMotion,
+        setReduceMotion,
         showSplash,
         setShowSplash
     }
 }
 
 export function useAppearanceSync() {
-    const { theme, uiScale, codeFontSize } = useSettings()
+    const { theme, uiScale, reduceMotion } = useSettings()
 
     useEffect(() => {
         applyTheme(theme)
@@ -87,6 +86,6 @@ export function useAppearanceSync() {
     }, [uiScale])
 
     useEffect(() => {
-        applyCodeFontSize(codeFontSize)
-    }, [codeFontSize])
+        applyReduceMotion(reduceMotion)
+    }, [reduceMotion])
 }

@@ -26,8 +26,32 @@
     flex-direction: column;
     background: var(--surface);
     border: var(--border-width) solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: calc(var(--radius-lg) + 2px);
+    box-shadow:
+        0 1px 0 color-mix(in srgb, var(--text) 4%, transparent) inset,
+        0 var(--space-3) var(--space-6) color-mix(in srgb, var(--bg) 50%, transparent);
     overflow: hidden;
+}
+
+.workspaceHidden {
+    opacity: 0;
+}
+
+.workspaceHidden .topbar,
+.workspaceHidden .content {
+    opacity: 0;
+}
+
+.workspaceReveal {
+    animation: workspaceEnter 460ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+}
+
+.workspaceReveal .topbar {
+    animation: topbarEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+.workspaceReveal .content {
+    animation: contentEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
 }
 
 .topbar {
@@ -35,9 +59,23 @@
     flex-shrink: 0;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-3);
-    padding: 0 var(--space-3);
+    padding: 0 var(--space-4);
     border-bottom: var(--border-width) solid var(--border);
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.pageTitle {
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .topbarButton {
@@ -64,6 +102,7 @@
 
 .topbarButton:active {
     background: var(--surface-raised);
+    border-color: var(--border);
 }
 
 .topbarButtonActive {
@@ -95,6 +134,60 @@
     margin-block: var(--space-3);
 }
 
+/* STATUS BAR REVEAL ----------------------------------------------------------------------------------------------------------------------------- */
+.statusBarHidden {
+    opacity: 0;
+}
+
+.statusBarReveal {
+    animation: statusBarEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+/* KEYFRAMES ------------------------------------------------------------------------------------------------------------------------------------- */
+@keyframes workspaceEnter {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-3)) scale(0.992);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes topbarEnter {
+    from {
+        opacity: 0;
+        transform: translateY(calc(var(--space-1) * -1));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes contentEnter {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-2));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes statusBarEnter {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-1));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* RESPONSIVE ------------------------------------------------------------------------------------------------------------------------------------ */
 @media (max-width: 640px) {
     .body {
@@ -102,7 +195,21 @@
         gap: var(--space-2);
     }
 
+    .topbar {
+        padding: 0 var(--space-3);
+    }
+
     .content {
         padding: var(--space-4);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .workspaceReveal,
+    .workspaceReveal .topbar,
+    .workspaceReveal .content,
+    .statusBarReveal {
+        animation: none;
+        transition: opacity 150ms linear;
     }
 }

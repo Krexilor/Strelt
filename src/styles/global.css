@@ -95,7 +95,7 @@ hr {
 
 code, kbd, samp, pre {
     font-family: var(--font-mono);
-    font-size: var(--code-font-size);
+    font-size: var(--text-sm);
 }
 
 [hidden] {
@@ -155,4 +155,12 @@ code, kbd, samp, pre {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+:root[data-reduced-motion = "true"] *,
+:root[data-reduced-motion = "true"] *::before,
+:root[data-reduced-motion = "true"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
 }
