@@ -15,7 +15,9 @@ import AppearanceSection from "./sections/AppearanceSection.tsx"
 // CONFIG ------------------------------------------------------------------------------------------------------------------------------------------|
 import { SETTINGS_TABS } from "./settingsNav.ts"
 import type { SettingsTabId } from "./settingsNav.ts"
-import { relaunchApplication, resetAllAppSettings } from "../../../config/settings.ts"
+
+// SERVICES ----------------------------------------------------------------------------------------------------------------------------------------|
+import { resetSettings, updateSettings } from "../../../services/settingsStore.ts"
 
 // HOOKS -------------------------------------------------------------------------------------------------------------------------------------------|
 import { useSettings } from "../../../hooks/useSettings.ts"
@@ -39,16 +41,7 @@ export default function SettingsModal({ open, onClose, triggerRef, restoreFocus 
     const [rendered, setRendered] = useState(open)
     const [activeTab, setActiveTab] = useState<SettingsTabId>("appearance")
 
-    const {
-        theme,
-        setTheme,
-        uiScale,
-        setUiScale,
-        reduceMotion,
-        setReduceMotion,
-        showSplash,
-        setShowSplash
-    } = useSettings()
+    const settings = useSettings()
 
     const isExiting = rendered && !open
 
@@ -97,11 +90,6 @@ export default function SettingsModal({ open, onClose, triggerRef, restoreFocus 
     }, [open, onClose])
 
     if (!rendered) return null
-
-    const handleResetAllSettings = () => {
-        resetAllAppSettings()
-        relaunchApplication()
-    }
 
     const activeTabMeta = SETTINGS_TABS.find((tab) => tab.id === activeTab)
 
@@ -186,20 +174,20 @@ export default function SettingsModal({ open, onClose, triggerRef, restoreFocus 
                         <div key = {activeTab} className = {styles.sectionFrame}>
                             {activeTab === "appearance" && (
                                 <AppearanceSection
-                                    theme = {theme}
-                                    onThemeChange = {setTheme}
-                                    uiScale = {uiScale}
-                                    onUiScaleChange = {setUiScale}
-                                    reduceMotion = {reduceMotion}
-                                    onReduceMotionChange = {setReduceMotion}
+                                    theme = {settings.theme}
+                                    onThemeChange = {(theme) => updateSettings({ theme })}
+                                    uiScale = {settings.uiScale}
+                                    onUiScaleChange = {(uiScale) => updateSettings({ uiScale })}
+                                    reduceMotion = {settings.reduceMotion}
+                                    onReduceMotionChange = {(reduceMotion) => updateSettings({ reduceMotion })}
                                 />
                             )}
 
                             {activeTab === "general" && (
                                 <GeneralSection
-                                    showSplash = {showSplash}
-                                    onShowSplashChange = {setShowSplash}
-                                    onResetAllSettings = {handleResetAllSettings}
+                                    showSplash = {settings.showSplash}
+                                    onShowSplashChange = {(showSplash) => updateSettings({ showSplash })}
+                                    onResetAllSettings = {resetSettings}
                                 />
                             )}
 

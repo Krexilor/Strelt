@@ -11,19 +11,22 @@ import "@fontsource-variable/instrument-sans"
 // APPLICATION -------------------------------------------------------------------------------------------------------------------------------------|
 import App from "./app/App.tsx"
 
-// CONFIG ------------------------------------------------------------------------------------------------------------------------------------------|
-import { applyInitialAppearance } from "./config/settings.ts"
+// SERVICES ----------------------------------------------------------------------------------------------------------------------------------------|
+import { applyAppearance } from "./services/appearance.ts"
+import { initSettings } from "./services/settingsStore.ts"
 
 // STYLES ------------------------------------------------------------------------------------------------------------------------------------------|
 import "./styles/global.css"
 
 // ENTRY POINT -------------------------------------------------------------------------------------------------------------------------------------|
-applyInitialAppearance()
+async function bootstrap() {
+    applyAppearance(await initSettings())
 
-const root = createRoot(document.getElementById("root")!)
+    createRoot(document.getElementById("root")!).render(
+        <StrictMode>
+            <App />
+        </StrictMode>
+    )
+}
 
-root.render(
-    <StrictMode>
-        <App />
-    </StrictMode>
-)
+void bootstrap()

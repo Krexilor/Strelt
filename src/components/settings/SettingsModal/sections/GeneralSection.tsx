@@ -77,9 +77,12 @@ export default function GeneralSection({
                                     <button
                                         type = "button"
                                         className = {[styles.button, styles.buttonDanger].join(" ")}
-                                        onClick = {onResetAllSettings}
+                                        onClick = {() => {
+                                            onResetAllSettings()
+                                            setConfirmingReset(false)
+                                        }}
                                     >
-                                        Confirm &amp; relaunch
+                                        Confirm reset
                                     </button>
                                 </>
                             ) : (
@@ -96,7 +99,7 @@ export default function GeneralSection({
 
                     {confirmingReset && (
                         <p className = {styles.confirmNotice} role = "note">
-                            This resets the application appearance, startup, and sidebar layout settings to default, then relaunches {APP_INFO.name}.
+                            This resets the application appearance, startup, and sidebar layout settings to default.
                         </p>
                     )}
                 </div>

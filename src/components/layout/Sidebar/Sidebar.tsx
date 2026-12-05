@@ -12,14 +12,13 @@ import { SidebarCollapseIcon, SidebarExpandIcon, StreltMark } from "../../icons/
 // CONFIG -------------------------------------------------------------------------------------------------------------------------------------------|
 import { APP_INFO } from "../../../config/app.ts"
 import { PRIMARY_NAV_ITEMS } from "./navigation.ts"
-import { DEFAULT_SIDEBAR_COLLAPSED, DEFAULT_SIDEBAR_WIDTH, SETTINGS_KEYS } from "../../../config/settings.ts"
-
-// HOOKS -------------------------------------------------------------------------------------------------------------------------------------------|
-import { usePersistentState } from "../../../hooks/usePersistentState.ts"
+import { useSettings } from "../../../hooks/useSettings.ts"
+import { getSettings, updateSettings } from "../../../services/settingsStore.ts"
+import { DEFAULT_SIDEBAR_WIDTH, SIDEBAR_WIDTH_LIMITS } from "../../../config/settings.ts"
 
 // CONSTANTS ---------------------------------------------------------------------------------------------------------------------------------------|
-const MIN_WIDTH = 180
-const MAX_WIDTH = 420
+const MIN_WIDTH = SIDEBAR_WIDTH_LIMITS.min
+const MAX_WIDTH = SIDEBAR_WIDTH_LIMITS.max
 const COLLAPSED_WIDTH = 54
 const KEYBOARD_RESIZE_STEP = 16
 
@@ -35,17 +34,8 @@ function clampWidth(width: number): number {
     return Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, width))
 }
 
-const widthStorageOptions = {
-    parse: (raw: string) => {
-        const parsed = Number(raw)
-        return Number.isFinite(parsed) ? clampWidth(parsed) : DEFAULT_SIDEBAR_WIDTH
-    },
-    serialize: String
-}
-
-const collapsedStorageOptions = {
-    parse: (raw: string) => raw === "true",
-    serialize: String
+function setWidth(width: number): void {
+    updateSettings({ sidebarWidth: width })
 }
 
 // SIDEBAR -----------------------------------------------------------------------------------------------------------------------------------------|
@@ -54,24 +44,20 @@ export default function Sidebar({
     animateReveal = false,
     logoHidden = false
 }: SidebarProps) {
-    const [width, setWidth] = usePersistentState<number>(
-        SETTINGS_KEYS.sidebarWidth,
-        DEFAULT_SIDEBAR_WIDTH,
-        widthStorageOptions
-    )
-    const [collapsed, setCollapsed] = usePersistentState<boolean>(
-        SETTINGS_KEYS.sidebarCollapsed,
-        DEFAULT_SIDEBAR_COLLAPSED,
-        collapsedStorageOptions
-    )
-    const [isResizing, setIsResizing] = useState(false)
+    const { sidebarWidth, sidebarCollapsed: collapsed } = useSettings()
 
+    const [liveWidth, setLiveWidth] = useState<number | null>(null)
+
+    const liveWidthRef = useRef(sidebarWidth)
     const dragStartXRef = useRef(0)
-    const dragStartWidthRef = useRef(width)
+    const dragStartWidthRef = useRef(sidebarWidth)
+
+    const isResizing = liveWidth !== null
+    const width = liveWidth ?? sidebarWidth
 
     const toggleCollapsed = useCallback(() => {
-        setCollapsed((prev) => !prev)
-    }, [setCollapsed])
+        updateSettings({ sidebarCollapsed: !getSettings().sidebarCollapsed })
+    }, [])
 
     useEffect(() => {
         const handleShortcut = (event: KeyboardEvent) => {
@@ -94,12 +80,14 @@ export default function Sidebar({
         document.body.style.userSelect = "none"
 
         const handlePointerMove = (event: PointerEvent) => {
-            const delta = event.clientX - dragStartXRef.current
-            setWidth(clampWidth(dragStartWidthRef.current + delta))
+            const next = clampWidth(dragStartWidthRef.current + event.clientX - dragStartXRef.current)
+            liveWidthRef.current = next
+            setLiveWidth(next)
         }
 
         const stopResizing = () => {
-            setIsResizing(false)
+            setWidth(liveWidthRef.current)
+            setLiveWidth(null)
         }
 
         window.addEventListener("pointermove", handlePointerMove)
@@ -113,14 +101,15 @@ export default function Sidebar({
             window.removeEventListener("pointerup", stopResizing)
             window.removeEventListener("pointercancel", stopResizing)
         }
-    }, [isResizing, setWidth])
+    }, [isResizing])
 
     const handleResizePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
         if (collapsed || event.button !== 0) return
         event.preventDefault()
         dragStartXRef.current = event.clientX
         dragStartWidthRef.current = width
-        setIsResizing(true)
+        liveWidthRef.current = width
+        setLiveWidth(width)
     }
 
     const handleResizeKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -128,11 +117,11 @@ export default function Sidebar({
 
         if (event.key === "ArrowLeft") {
             event.preventDefault()
-            setWidth((prev) => clampWidth(prev - KEYBOARD_RESIZE_STEP))
+            setWidth(clampWidth(width - KEYBOARD_RESIZE_STEP))
         }
         else if (event.key === "ArrowRight") {
             event.preventDefault()
-            setWidth((prev) => clampWidth(prev + KEYBOARD_RESIZE_STEP))
+            setWidth(clampWidth(width + KEYBOARD_RESIZE_STEP))
         }
         else if (event.key === "Home") {
             event.preventDefault()

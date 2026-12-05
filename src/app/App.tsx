@@ -11,7 +11,9 @@ import SplashScreen from "../components/feedback/SplashScreen/SplashScreen.tsx"
 
 // CONFIG ------------------------------------------------------------------------------------------------------------------------------------------|
 import { ROUTES } from "../config/routes.ts"
-import { readShowSplashPreference } from "../config/settings.ts"
+
+// SERVICES ----------------------------------------------------------------------------------------------------------------------------------------|
+import { getSettings } from "../services/settingsStore.ts"
 
 // HOOKS -------------------------------------------------------------------------------------------------------------------------------------------|
 import { useAppearanceSync } from "../hooks/useSettings.ts"
@@ -20,7 +22,7 @@ import { useAppearanceSync } from "../hooks/useSettings.ts"
 export default function App() {
     useAppearanceSync()
 
-    const [splashEnabledOnBoot] = useState<boolean>(readShowSplashPreference)
+    const [splashEnabledOnBoot] = useState<boolean>(() => getSettings().showSplash)
     const [showSplash, setShowSplash] = useState<boolean>(splashEnabledOnBoot)
     const [shellRevealed, setShellRevealed] = useState<boolean>(!splashEnabledOnBoot)
     const [logoHidden, setLogoHidden] = useState<boolean>(splashEnabledOnBoot)
