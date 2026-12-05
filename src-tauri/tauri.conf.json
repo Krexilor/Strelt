@@ -1,8 +1,8 @@
 {
     "$schema": "https://schema.tauri.app/config/2",
     "productName": "Strelt",
-    "version": "0.1.0",
-    "identifier": "dev.strelt.app",
+    "version": "../package.json",
+    "identifier": "io.github.krexilor.strelt",
     "build": {
         "beforeDevCommand": "npm run dev",
         "devUrl": "http://localhost:5173",
@@ -16,11 +16,13 @@
                 "width": 1100,
                 "height": 720,
                 "minWidth": 800,
-                "minHeight": 500
+                "minHeight": 500,
+                "backgroundColor": "#121110"
             }
         ],
         "security": {
-            "csp": null
+            "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost",
+            "devCsp": null
         }
     },
     "bundle": {
